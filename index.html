@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Find your next role</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="site">
+    <div class="site-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="mark">NO. 26</span>
+          <div>
+            <h1>Ledger</h1>
+          </div>
+        </div>
+        <div class="count-tag" id="resultCount">Showing <b>0</b> of <b>0</b> open positions</div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Search by title, company, or keyword…" aria-label="Search jobs">
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="Sort jobs">
+          <option value="newest">Sort: Newest first</option>
+          <option value="salary-high">Sort: Salary — high to low</option>
+          <option value="salary-low">Sort: Salary — low to high</option>
+          <option value="az">Sort: Title A–Z</option>
+        </select>
+        <button class="filters-toggle" id="filtersToggle">
+          Filters <span class="badge" id="filterBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="filters" id="filtersPanel" aria-label="Job filters">
+      <h2>Filter positions</h2>
+
+      <div class="filter-group">
+        <div class="filter-option" style="font-weight:600; color:var(--ink);">
+          <input type="checkbox" id="remoteOnly">
+          <label for="remoteOnly" style="cursor:pointer;">Remote only</label>
+        </div>
+      </div>
+
+      <fieldset class="filter-group" id="categoryGroup">
+        <legend>Category</legend>
+      </fieldset>
+
+      <fieldset class="filter-group" id="typeGroup">
+        <legend>Job type</legend>
+      </fieldset>
+
+      <fieldset class="filter-group" id="levelGroup">
+        <legend>Experience</legend>
+      </fieldset>
+
+      <div class="filter-group">
+        <legend style="font-weight:600; font-size:13px; margin-bottom:9px; display:block;">Location</legend>
+        <select class="loc-select" id="locationSelect">
+          <option value="">All locations</option>
+        </select>
+      </div>
+
+      <button class="clear-filters" id="clearFilters">Clear all filters</button>
+    </aside>
+
+    <div class="list-col">
+      <div class="job-list" id="jobList"></div>
+    </div>
+
+    <aside class="detail" id="detailPanel" aria-label="Job details"></aside>
+  </main>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
